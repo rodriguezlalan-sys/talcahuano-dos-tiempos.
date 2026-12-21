@@ -10,6 +10,7 @@
 <!-- =========================================================
      TALCAHUANO EN DOS TIEMPOS
      Proyecto Cartografías · I° Medio F · Colegio Etchegoyen Brisa del Sol
+     Desarrollo: equipo encabezado por el profesor Alan Rodríguez Luengo (Tecnología)
      Historia, Geografía y Ciencias Sociales · Artes Visuales · Tecnología
 
      Este archivo tiene todo: estilos (CSS), datos de los hitos y
@@ -675,7 +676,7 @@ function motorLibre(div, alTocarHito, alTocarCaptura, avisar, alSinMapa) {
    - Muestra tu ubicación (GPS) y la ruta a pie.
    ========================================================= */
 function Mapa({ visible, hitos, capturas, pos, pedirUbicacion, abrirFicha, ruta, cerrarRuta, visitados, avisar, enfocar, google, alFallarGoogle }) {
-  const caja = useRef(null), motor = useRef(null), yaVisto = useRef(false);
+  const caja = useRef(null), motor = useRef(null), yaVisto = useRef(false), lista = useRef(null);
   const [listo, setListo] = useState(0);          // cambia cuando el motor del mapa está listo
   const [grupo, setGrupo] = useState('todos');
   const [comuna, setComuna] = useState('todas');
@@ -729,7 +730,7 @@ function Mapa({ visible, hitos, capturas, pos, pedirUbicacion, abrirFicha, ruta,
   useEffect(() => {
     if (!motor.current) return;
     motor.current.ruta(ruta ? ruta.linea : null, ruta && ruta.aproximada);
-    if (ruta) { setAbierta(false); motor.current.encuadrar(ruta.linea, borde()); }
+    if (ruta) { setAbierta(false); motor.current.encuadrar(ruta.linea, borde()); lista.current && lista.current.scrollTo(0, 0); }   // la ruta se ve arriba de la lista
   }, [ruta, listo]);
 
   const ordenados = [...filtrados].sort((a, b) => pos ? distancia(pos, a) - distancia(pos, b) : a.numero - b.numero);
@@ -762,7 +763,7 @@ function Mapa({ visible, hitos, capturas, pos, pedirUbicacion, abrirFicha, ruta,
 
       <div class=${'hoja' + (abierta ? ' abierta' : '')}>
         <button class="asa" onClick=${() => setAbierta(!abierta)} aria-label=${abierta ? 'Achicar la lista' : 'Agrandar la lista'} aria-expanded=${abierta}></button>
-        <div class="contenido">
+        <div class="contenido" ref=${lista}>
           ${ruta && html`
             <div class="ruta" aria-live="polite">
               <div class="linea1">
@@ -1117,6 +1118,7 @@ function Proyecto({ google, guardarClave }) {
       <div class="creditos">
         <div class="antetitulo" style=${{ color: '#FFC700' }}>Créditos</div>
         <p>Proyecto del equipo de I° Medio F del Colegio Etchegoyen Brisa del Sol, Talcahuano: Francisca, Cristóbal, Nicolás y Agustín.</p>
+        <p><b style=${{ color: '#FFC700', fontFamily: 'var(--rotulo)', letterSpacing: '1.5px', fontSize: '13px' }}>DESARROLLO DE LA APP</b><br />Equipo de desarrollo encabezado por el profesor Alan Rodríguez Luengo, de la asignatura de Tecnología.</p>
         <p>Asignaturas: Historia, Geografía y Ciencias Sociales · Artes Visuales · Tecnología.</p>
         <p>Mapas: Google Maps (con clave) o mapas de © Esri y © OpenStreetMap. Rutas a pie: Google Maps u OSRM / FOSSGIS.</p>
       </div>

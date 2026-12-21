@@ -43,6 +43,7 @@ Sin clave, la app usa un mapa libre (Esri / OpenStreetMap). Con una clave de Goo
 
 ## Créditos
 
-Equipo: Francisca, Cristóbal, Nicolás y Agustín (I° Medio F).
+Equipo del proyecto: Francisca, Cristóbal, Nicolás y Agustín (I° Medio F).
+Desarrollo de la app: equipo de desarrollo encabezado por el profesor Alan Rodríguez Luengo, de la asignatura de Tecnología.
 Fotografías antiguas: autor y fuente por confirmar.
 Mapas: Google Maps o © Esri y © OpenStreetMap. Rutas: Google Maps u OSRM / FOSSGIS.
