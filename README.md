@@ -43,7 +43,7 @@ Sin clave, la app usa un mapa libre (Esri / OpenStreetMap). Con una clave de Goo
 
 ## Créditos
 
-Equipo del proyecto: Francisca, Cristóbal, Nicolás y Agustín (I° Medio F).
+Equipo del proyecto: Francisca, Cristóbal, Nicolás, Agustín, Javiera, Trinidad y Manuel (I° Medio F).
 Desarrollo de la app: equipo de desarrollo encabezado por el profesor Alan Rodríguez Luengo, de la asignatura de Tecnología.
 Guía patrimonial: profesor Andrés Mardones.
 Fotografía y arte: profesora Constanza Barraza.
