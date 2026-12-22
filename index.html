@@ -274,8 +274,10 @@ img{display:block;max-width:100%}
 .objetivo b{font-family:var(--titulo);font-weight:900;font-size:30px;line-height:1;width:40px;flex:none}
 .objetivo h3{margin:0;font-family:var(--titulo);font-size:19px}
 .objetivo p{margin:4px 0 0;font-size:14px;color:#4A463F}
-.creditos{margin:30px 22px 0;background:var(--tinta);color:#fff;padding:22px}
-.creditos p{margin:8px 0 0;font-size:14px;color:#E8E2D4}
+.creditos{margin:34px 22px 0;border-top:1px solid #DDD6C6;padding:18px 0 24px;color:var(--suave)}
+.creditos .antetitulo{color:var(--suave)}
+.creditos p{margin:10px 0 0;font-size:12.5px;line-height:1.5}
+.creditos b{font-family:var(--rotulo);letter-spacing:1.2px;font-size:12px}
 
 /* ---------- 12. AVISOS ---------- */
 .fuente-mapa{position:absolute;left:14px;top:124px;z-index:550;background:rgba(17,17,17,.85);color:var(--amarillo);font-family:var(--rotulo);font-weight:700;font-size:11px;letter-spacing:1.5px;padding:3px 8px;pointer-events:none}
@@ -1212,16 +1214,16 @@ function Proyecto({ google, guardarClave }) {
         <div class="objetivo"><b>2</b><div><h3>Generar empatía</h3><p>Con los distintos grupos sociales que construyeron la identidad de Talcahuano.</p></div></div>
         <div class="objetivo"><b>3</b><div><h3>Cuidar el patrimonio</h3><p>Valorar estos lugares para que vecinos y turistas los protejan.</p></div></div>
       </div>
+      <${ConexionGoogle} google=${google} guardarClave=${guardarClave} />
       <div class="creditos">
-        <div class="antetitulo" style=${{ color: '#FFC700' }}>Créditos</div>
+        <div class="antetitulo">Créditos</div>
         <p>Proyecto del equipo de I° Medio F del Colegio Etchegoyen Brisa del Sol, Talcahuano: Francisca, Cristóbal, Nicolás, Agustín, Javiera, Trinidad y Manuel.</p>
-        <p><b style=${{ color: '#FFC700', fontFamily: 'var(--rotulo)', letterSpacing: '1.5px', fontSize: '13px' }}>APOYO EN DESARROLLO DE LA APP</b><br />Equipo de desarrollo encabezado por el profesor Alan Rodríguez Luengo, de la asignatura de Tecnología.</p>
-        <p><b style=${{ color: '#FFC700', fontFamily: 'var(--rotulo)', letterSpacing: '1.5px', fontSize: '13px' }}>APOYO EN GUÍA PATRIMONIAL</b><br />Profesor Andrés Mardones, quien guía la investigación histórica y el estudio de los procesos sociales.</p>
-        <p><b style=${{ color: '#FFC700', fontFamily: 'var(--rotulo)', letterSpacing: '1.5px', fontSize: '13px' }}>APOYO EN FOTOGRAFÍA</b><br />Profesora Constanza Barraza (Arte), asesora de fotografía patrimonial y arquitectónica.</p>
+        <p><b>APOYO EN DESARROLLO DE LA APP</b><br />Equipo de desarrollo encabezado por el profesor Alan Rodríguez Luengo, de la asignatura de Tecnología.</p>
+        <p><b>APOYO EN GUÍA PATRIMONIAL</b><br />Profesor Andrés Mardones, quien guía la investigación histórica y el estudio de los procesos sociales.</p>
+        <p><b>APOYO EN FOTOGRAFÍA</b><br />Profesora Constanza Barraza (Arte), asesora de fotografía patrimonial y arquitectónica.</p>
         <p>Asignaturas: Historia, Geografía y Ciencias Sociales · Artes Visuales · Tecnología.</p>
         <p>Mapas: Google Maps (con clave) o mapas de © Esri y © OpenStreetMap. Rutas a pie: Google Maps u OSRM / FOSSGIS.</p>
       </div>
-      <${ConexionGoogle} google=${google} guardarClave=${guardarClave} />
     </section>`;
 }
 
